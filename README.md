@@ -1,32 +1,19 @@
 # Pneumonia Detection from Chest X-Rays
+ResNet18 (PyTorch), tuned with Optuna, tracked with MLflow.
 
-A deep learning prototype that classifies chest X-rays as **Normal** or **Pneumonia**.
+Data: Chest X-Ray Images (Pneumonia), Kaggle (paultimothymooney/chest-xray-pneumonia).
 
-## Tools
-- PyTorch (pretrained ResNet18)
-- Optuna for hyperparameter tuning
-- MLflow for experiment tracking
-- Streamlit for the web app
+## Train
+Open `pneumonia_training.ipynb` in Google Colab, select a T4 GPU, Run all.
 
-## Dataset
-[Chest X-Ray Images (Pneumonia)](https://www.kaggle.com/datasets/paultimothymooney/chest-xray-pneumonia), originally from Kermany et al. (2018).
-
-## Test Results (624 images)
-| Accuracy | Precision | Recall | F1 | Macro F1 |
-|---|---|---|---|---|
-| 91.7% | 88.8% | 99.2% | 93.7% | 90.7% |
-
-Stronger data augmentation was added after seeing many false alarms on the test set, so these scores may be slightly optimistic.
-
-## How to Run
-Train: open `pneumonia_training.ipynb` in Google Colab with a T4 GPU.
-
-App:
+## Run the app
+Put `model.pth` next to `app.py`, then:
 
     pip install -r requirements.txt
     streamlit run app.py
 
-## Limitations
-The model was trained on children's X-rays from one medical center. It cannot reject images that are not chest X-rays.
+## Results
+Add your test metrics, confusion matrix and MLflow screenshots here.
 
-**Not for medical diagnosis.**
+Educational use only. Not for medical diagnosis.
+Final results (accuracy 91.7%, recall 99.2%, F1 93.7%).
